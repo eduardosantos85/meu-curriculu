@@ -1,0 +1,142 @@
+:root{
+    --yellow:#F8AD04;
+    --navy:#283539;
+    --gray:#E7E7E7;
+    --ink:#111111;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#c9c7c1;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color:var(--ink);
+    padding:32px 12px 56px 32px;
+    -webkit-font-smoothing:antialiased;
+  }
+ 
+  /* Outer frame: plain white, creates the inset before the border shows */
+  .frame{
+    width:100%;
+    max-width:712px;
+    aspect-ratio:712/984;
+    margin:0 auto;
+    background:#fff;
+    box-shadow:0 30px 70px -25px rgba(0,0,0,0.4);
+    padding:1.6%;
+  }
+ 
+  /* Fixed-ratio poster (712 x 984, the exact source proportions).
+     A single real CSS border wraps the whole thing — this guarantees
+     perfect alignment (no manually-positioned overlay lines to get wrong). */
+  .card{
+    width:100%;
+    height:100%;
+    background:#fff;
+    border:2px solid #000;
+    overflow:hidden;
+    font-size:2.55vw;
+    display:grid;
+    /* row heights = exact measured pixel heights from the source (223+208+299+254=984) */
+    grid-template-rows: 223fr 208fr 299fr 254fr;
+  }
+  @media (min-width:712px){ .card{ font-size:15px; } }
+ 
+  .row{ display:grid; overflow:hidden; background:#fff; }
+  .gap{ background:#fff; }
+  .cell{ padding:10.2% 7%; overflow:hidden; margin:1.4%; }
+  .hero-photo, .contact, .work, .awards{ margin:1.4%; }
+ 
+  /* ===== HERO — columns measured 387 / 10(gap) / 315 ===== */
+  .hero{ grid-template-columns: 387fr 3fr 300fr; }
+  .hero-yellow{ background:var(--yellow); display:flex; flex-direction:column; justify-content:center; }
+  .hero-photo{ padding:0; position:relative; border:1px solid #000; }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .hero-photo:hover img{ transform:scale(1.16); }
+ 
+  /* second photo sits BEHIND the main one, peeking out below/right, quase half its height */
+  .photo-stack{ position:relative; width:100%; height:100%; }
+  .photo-second{ position:absolute; z-index:1; bottom:-14%; right:-10%; width:98%; height:52%; box-shadow:0 8px 18px rgba(0,0,0,0.35); filter:grayscale(100%) contrast(1.05); border:2px solid #000; }
+  .photo-main{ position:relative; z-index:2; width:100%; height:100%; border:2px solid #000; }
+ 
+  .hero-yellow h1{
+    font-weight:700;
+    font-size:2.0em;
+    line-height:0.85;
+    letter-spacing:-0.5px;
+    margin:0 0 0.34em 0;
+    color:var(--ink);
+  }
+  .hero-yellow .role{
+    font-size:1em;
+    letter-spacing:3.5px;
+    text-transform:uppercase;
+    font-weight:610;
+    color:var(--ink);
+  }
+ 
+  /* ===== ROW 1: PROFILE / CONTACT — columns measured 362 / 9(gap) / 341 ===== */
+  .row1{ grid-template-columns: 350fr 3fr 352fr; }
+  .row1 .profile{ background:var(--navy); color:var(--gray); }
+  .row1 .contact{ background:var(--gray); color:#333; }
+ 
+  /* ===== ROW 2: EDUCATION / WORK — columns measured 388 / 9(gap) / 315 ===== */
+  .row2{ grid-template-columns: 387fr 3fr 300fr; }
+  .row2 .education{ background:var(--yellow); color:var(--ink); }
+  .row2 .work{ background:var(--navy); color:var(--gray); }
+ 
+  /* ===== ROW 3: SKILLS / AWARDS — columns measured 361 / 9(gap) / 342 ===== */
+  .row3{ grid-template-columns: 350fr 3fr 352fr; }
+  .row3 .skills{ background:var(--navy); color:var(--gray); }
+  .row3 .awards{ background:var(--gray); color:#333; }
+ 
+  .eyebrow{
+    font-weight:800;
+    font-size:1.28em;
+    letter-spacing:1.9px;
+    text-transform:uppercase;
+    margin:0 0 0.95em 0;
+    color:var(--yellow);
+  }
+  .contact .eyebrow, .awards .eyebrow, .education .eyebrow{ color:var(--ink); }
+ 
+  p{ margin:0; line-height:1.5; font-size:0.85em; }
+ 
+  .contact-list{ list-style:none; margin:0; padding:0; }
+  .contact-list li{ font-size:0.82em; line-height:1.8; }
+  .contact-list li a{ color:inherit; text-decoration:none; }
+  .contact-list li a:hover{ text-decoration:underline; }
+ 
+  .entry{ margin-bottom:0.9em; }
+  .entry:last-child{ margin-bottom:0; }
+  .entry .title{ font-weight:800; font-size:0.78em; letter-spacing:0.2px; text-transform:uppercase; margin-bottom:0.15em; }
+  .work .entry .title{ color:var(--yellow); }
+  .education .entry .title{ color:var(--ink); }
+  .entry .meta{ font-size:0.8em; opacity:0.95; line-height:2.35; }
+ 
+  .skill-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75em; font-size:0.82em; }
+  .skill-row:last-child{ margin-bottom:0; }
+  .stars{ display:inline-flex; gap:5px; }
+  .star{ width:0.7em; height:0.7em; clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); background:rgba(255,255,255,0.5); }
+  .star.on{ background:var(--yellow); }
+ 
+  .award{ margin-bottom:0.9em; }
+  .award:last-child{ margin-bottom:0; }
+  .award .name{ font-weight:800; font-size:0.85em; letter-spacing:1px; color:var(--ink); }
+  .award .desc{ font-size:0.8em; line-height:1.25; margin-top:0.4em; }
+ 
+  .site-footer{
+    max-width:712px; margin:14px auto 0 auto; display:flex; align-items:center; justify-content:center; flex-direction: column;
+    font-family:'Poppins',sans-serif; font-size:1.30rem; color:#444; flex-wrap:wrap; gap:7px; padding:0 4px;
+  }
+  .site-footer button{
+    background:var(--navy); border:none; color:#fff; font-weight:700; font-size:0.4rem;
+    letter-spacing:0.5px; text-transform:uppercase; padding:9px 16px; cursor:pointer; border-radius:2px;
+  }
+  .site-footer button:hover{ background:var(--ink); }
+  .copy-btn{
+    background:none;border:1px solid #999;color:#666; font-size:0.62em; padding:0 0.4em; cursor:pointer;
+    text-transform:uppercase; letter-spacing:0.5px; opacity:.75; font-family:'Poppins',sans-serif; margin-left:0.4em;
+  }
+  .copy-btn:hover{ opacity:1; background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
+ 
+  :focus-visible{ outline:3px solid var(--navy); outline-offset:2px; }
